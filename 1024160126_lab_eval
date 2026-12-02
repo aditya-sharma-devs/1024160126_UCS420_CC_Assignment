@@ -1,0 +1,27 @@
+import numpy as np 
+import pandas as pd
+
+marks = np.array([[78,85,90], [92,88,95], [65,70,68],[80,75,82]])
+
+print("Shape of array:" , marks.shape)
+print("Fimensions of array:" , marks.ndim)
+
+total_marks = np.sum(marks, axis = 1)
+print("\n Total marks of each Student :", total_marks)
+
+average_marks = np.mean(marks, axis = 0)
+print("\n Average marks in each subject:", average_marks)
+
+df = pd.DataFrame({
+  'Student': ['Student1', 'Student2', 'Student3', 'Student4'],
+  'Total Marks': total_marks
+})
+
+print(df)
+
+highest_index = np.argmax(total_marks)
+print("\nStudent with highest total marks:", f"Student {highest_index + 1}")
+print("Highest total marks:", total_marks[highest_index])
+
+greater_than_80 = marks[marks>80]
+print(greater_than_80)
